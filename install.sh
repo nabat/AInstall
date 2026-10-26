@@ -4,11 +4,11 @@
 #
 # Created By ABillS Team 2010-2024
 #
-# UPDATED: 20251203
+# UPDATED: 20261024
 #
 #**************************************************************
 
-VERSION=5.53
+VERSION=6.0
 
 ABILLS_VERSION="1.60"
 VERSION_PREFIX=".03"
@@ -1985,12 +1985,12 @@ fetch_distro(){
     echo "===============================================================";
     fetch_free_distro;
   elif [ ! -d "${BILLING_DIR}" ]; then
-    UPDATE_URL=http://abills.net.ua/misc/update.sh
+    UPDATE_URL=http://abills.net.ua/misc/update_lite.sh
     # make cvs/git update
     cd ${BASE_PWD}
-    if [ ! -f update.sh ]; then
-      _fetch update.sh "${UPDATE_URL}";
-      chmod +x update.sh
+    if [ ! -f update_lite.sh ]; then
+      _fetch update_lite.sh "${UPDATE_URL}";
+      chmod +x update_lite.sh
     fi;
 
     if [ "${BASE_INSTALL_DIR}" != "" ]; then
@@ -1999,7 +1999,7 @@ fetch_distro(){
 
     echo "BASE_INSTALL_DIR: ${BASE_INSTALL_DIR} ";
 
-    ./update.sh -git ${KEY_DIR} -skip_sql_update
+    ./update_lite.sh -git ${KEY_DIR} -skip_sql_update
   fi;
 
   echo "${COM_DISTRO} xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
